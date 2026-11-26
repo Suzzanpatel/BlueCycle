@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Environment files (copy .env.example instead — run `npm run setup`)
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+build/
+coverage/
+
+# Uploaded files
+services/citizen-api/uploads/
+
+# Logs
+npm-debug.log*
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

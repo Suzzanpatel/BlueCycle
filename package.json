@@ -1,0 +1,42 @@
+{
+  "name": "bluecycle",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BlueCycle — Ocean Plastic Solution Ecosystem: a multi-stakeholder platform to track, prevent and recover ocean plastic.",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "services/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "setup": "node scripts/setup-env.js",
+    "db:up": "docker compose up -d mongo",
+    "db:down": "docker compose down",
+    "dev": "concurrently -k -c auto \"npm:dev:services:*\" \"npm:dev:apps:*\"",
+    "dev:services": "concurrently -k -c auto \"npm:dev:services:*\"",
+    "dev:apps": "concurrently -k -c auto \"npm:dev:apps:*\"",
+    "dev:services:auth": "npm run dev -w @bluecycle/auth-api",
+    "dev:services:landing": "npm run dev -w @bluecycle/landing-api",
+    "dev:services:corporate": "npm run dev -w @bluecycle/corporate-api",
+    "dev:services:ngo": "npm run dev -w @bluecycle/ngo-api",
+    "dev:services:government": "npm run dev -w @bluecycle/government-api",
+    "dev:services:citizen": "npm run dev -w @bluecycle/citizen-api",
+    "dev:services:admin": "npm run dev -w @bluecycle/admin-api",
+    "dev:apps:landing": "npm run dev -w @bluecycle/landing-app",
+    "dev:apps:auth": "npm run dev -w @bluecycle/auth-app",
+    "dev:apps:corporate": "npm run dev -w @bluecycle/corporate-app",
+    "dev:apps:ngo": "npm run dev -w @bluecycle/ngo-app",
+    "dev:apps:government": "npm run dev -w @bluecycle/government-app",
+    "dev:apps:citizen": "npm run dev -w @bluecycle/citizen-app",
+    "dev:apps:admin": "npm run dev -w @bluecycle/admin-app",
+    "build": "npm run build --workspaces --if-present",
+    "create-admin": "npm run create-admin -w @bluecycle/auth-api --"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

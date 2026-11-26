@@ -1,0 +1,18 @@
+import mongoose from "mongoose";
+
+const contactMessageSchema = new mongoose.Schema(
+  {
+    name: { type: String, required: true, trim: true, maxlength: 120 },
+    email: {
+      type: String,
+      required: true,
+      trim: true,
+      lowercase: true,
+      match: [/^\S+@\S+\.\S+$/, "Please provide a valid email address."]
+    },
+    message: { type: String, required: true, trim: true, maxlength: 5000 }
+  },
+  { timestamps: true, versionKey: false }
+);
+
+export default mongoose.model("ContactMessage", contactMessageSchema);
